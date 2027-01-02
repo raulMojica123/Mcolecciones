@@ -559,7 +559,7 @@ function aplica(){
 }
 tinta();aplica0();
 function aplica0(){var T=TEMAS[cfg.c],F=FUENTES[cfg.f],r=document.documentElement,s=r.style;s.setProperty("--ac",T.ac);s.setProperty("--ac-rgb",T.rgb);s.setProperty("--acd",T.d);s.setProperty("--fh",F.h);s.setProperty("--fb",F.b);r.classList.toggle("osc",cfg.m==="osc")}
-function atr(x){var t=x.n+" "+x.d;x.arm=/armable|para armar/i.test(t);x.base=/solo caja/i.test(t)?"sin":(/caja y base|con base/i.test(t)?"con":null);x.est=null;
+function atr(x){var t=x.n+" "+x.d;x.arm=/armable|para armar/i.test(t);x.base=/solo caja/i.test(t)?"sin":(/caja y base|con base/i.test(t)?"con":(x.k==="motos"?"sin":null));x.est=null;
  if(x.k==="motos"){if(/motocross|kx450|husqvarna|gasgas/i.test(t))x.est="Motocross";else if(/super duke|naked|gsx-s|mt-07/i.test(t))x.est="Naked";else if(/electra|diavel|harley/i.test(t))x.est="Chopper / Custom";else x.est="Deportiva"}}
 var KEYS=Object.keys(SEC),ALL=[];
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
